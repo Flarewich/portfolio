@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /_old/
+
+Sitemap: https://www.flarewich.com/sitemap.xml
