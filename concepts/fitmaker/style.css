@@ -384,6 +384,16 @@ section>.wrap{position:relative;z-index:1}
   .rev-side{flex-direction:column;align-items:flex-start}
   .cursor-glow{display:none}
 }
+/* Phones & tablets: iOS Safari paints huge blurred layers black once it runs out of GPU memory
+   (a 700px glow with blur(90px) at 3x density is a ~3700px texture). Same look from plain gradients. */
+@media (max-width:1024px), (hover:none){
+  .glow{filter:none}
+  .glow.r{background:radial-gradient(circle,rgba(220,13,21,.42) 0%,rgba(220,13,21,.16) 38%,rgba(220,13,21,0) 70%)}
+  .glow.o{background:radial-gradient(circle,rgba(207,84,24,.34) 0%,rgba(207,84,24,.13) 38%,rgba(207,84,24,0) 70%)}
+  .svc{will-change:auto}
+  .plan{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(30,30,30,.6)}
+  .badge{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(22,22,22,.94)}
+}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
   .rv{opacity:1;transform:none}
