@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Все работы — Flarewich</title>
+    <meta name="description" content="Все проекты Flarewich: сайты для клиентов, вёрстка из Figma, концепты, веб-приложения и игры." />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="author" content="Vladyslav Stashevskyi" />
+    <link rel="canonical" href="https://www.flarewich.com/work.html" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Flarewich" />
+    <meta property="og:url" content="https://www.flarewich.com/work.html" />
+    <meta property="og:locale" content="ru_RU" />
+    <meta property="og:locale:alternate" content="uk_UA" />
+    <meta property="og:locale:alternate" content="en_US" />
+    <meta property="og:locale:alternate" content="de_DE" />
+    <meta property="og:title" content="Все работы — Flarewich" />
+    <meta property="og:description" content="Сайт, графика и видео в одних руках: лендинг от 120 € за 5–10 дней. Живые работы, цены на сайте и бесплатный мини-аудит." />
+    <meta property="og:image" content="https://www.flarewich.com/img/og-cover.jpg" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Flarewich — сайты, графика и видео, которые приводят клиентов" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Все работы — Flarewich" />
+    <meta name="twitter:description" content="Сайт, графика и видео в одних руках: лендинг от 120 € за 5–10 дней. Живые работы, цены на сайте и бесплатный мини-аудит." />
+    <meta name="twitter:image" content="https://www.flarewich.com/img/og-cover.jpg" />
+    <meta name="twitter:image:alt" content="Flarewich — сайты, графика и видео, которые приводят клиентов" />
+    <meta name="theme-color" content="#0c0b0a" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=Manrope:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="icon" href="img/ava.jpg" />
+    <link rel="apple-touch-icon" href="img/ava.jpg" />
+  </head>
+  <body data-page="work">
+    <!-- ============ TOPBAR ============ -->
+    <header class="topbar" id="topbar">
+      <div class="wrap topbar-inner">
+        <a href="index.html" class="brand" aria-label="Flarewich">
+          <span class="brand-mark" aria-hidden="true"></span>
+          <span>Flarewich</span>
+        </a>
+
+        <nav class="nav" id="nav" aria-label="Main">
+          <a href="index.html#services" data-i18n="nav_services">Услуги</a>
+          <a href="work.html" aria-current="page" data-i18n="nav_work">Работы</a>
+          <a href="index.html#pricing" data-i18n="nav_pricing">Цены</a>
+          <a href="index.html#process" data-i18n="nav_process">Как работаю</a>
+          <a href="index.html#faq" data-i18n="nav_faq">FAQ</a>
+        </nav>
+
+        <div class="topbar-right">
+          <div class="lang" role="group" aria-label="Language">
+            <button type="button" data-lang="uk">UA</button>
+            <button type="button" data-lang="ru">RU</button>
+            <button type="button" data-lang="en">EN</button>
+            <button type="button" data-lang="de">DE</button>
+          </div>
+          <a class="btn btn-sm btn-flare hide-sm" href="https://t.me/flarew1ch" target="_blank" rel="noreferrer" data-i18n="cta_short">Написать</a>
+          <button class="burger" id="burger" aria-label="Menu" aria-expanded="false"><span></span><span></span></button>
+        </div>
+      </div>
+    </header>
+
+    <main id="top" class="work-page">
+      <section class="section" style="padding-top:0">
+        <div class="wrap">
+          <a class="link-arrow back-link" href="index.html#work" data-i18n="back_home">← На главную</a>
+          <div class="section-head">
+            <span class="num">02</span>
+            <h1 style="font-size:clamp(30px,4vw,48px);line-height:1.1" data-i18n="wp_title">Все работы</h1>
+            <p id="wpSub" data-i18n="wp_sub">Все живые проекты ({n}) — открывай любой и тыкай.</p>
+          </div>
+
+          <div class="filters" id="filters" role="group" aria-label="Filter">
+            <button type="button" data-f="all" aria-pressed="true"><span data-i18n="flt_all">Все</span> <small></small></button>
+            <button type="button" data-f="client" aria-pressed="false"><span data-i18n="flt_client">Для клиентов</span> <small></small></button>
+            <button type="button" data-f="figma" aria-pressed="false"><span data-i18n="flt_figma">Из Figma</span> <small></small></button>
+            <button type="button" data-f="concept" aria-pressed="false"><span data-i18n="flt_concept">Концепты</span> <small></small></button>
+            <button type="button" data-f="apps" aria-pressed="false"><span data-i18n="flt_apps">Игры и приложения</span> <small></small></button>
+          </div>
+
+          <!-- Карточки берутся из блока «Работы» на главной (index.html), поэтому новый кейс достаточно добавить туда -->
+          <div class="cases-grid" id="casesGrid" aria-live="polite"></div>
+          <noscript><p class="work-empty">Включите JavaScript или посмотрите работы <a class="link-arrow" href="index.html#work">на главной</a>.</p></noscript>
+
+          <div class="work-cta" id="contacts">
+            <div>
+              <h2 data-i18n="wp_cta_title">Понравилось? Сделаем ваш проект</h2>
+              <p data-i18n="wp_cta_text">Напишите, что нужно, — отвечу сегодня и подскажу, с чего начать.</p>
+            </div>
+            <a class="btn btn-flare" href="https://t.me/flarew1ch" target="_blank" rel="noreferrer">
+              <span data-i18n="final_cta">Написать в Telegram</span>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="wrap footer-inner">
+        <div>© <span id="year"></span> Flarewich — Vladyslav Stashevskyi <span class="egg-hint" data-i18n="egg_hint">· psst… набери на клавиатуре «flare»</span></div>
+        <div class="footer-links">
+          <a href="https://www.youtube.com/@%D0%A4%D0%BB%D0%B0%D1%80%D0%B5%D0%B2%D0%B8%D1%87%D1%8C" target="_blank" rel="noreferrer">YouTube</a>
+          <a href="https://www.twitch.tv/flarewich" target="_blank" rel="noreferrer">Twitch</a>
+          <a href="https://www.facebook.com/profile.php?id=100040678399640" target="_blank" rel="noreferrer">Facebook</a>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Mobile sticky CTA -->
+    <a class="sticky-cta" id="stickyCta" href="https://t.me/flarew1ch" target="_blank" rel="noreferrer">
+      <span data-i18n="sticky_cta">Обсудить проект в Telegram</span>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+    </a>
+
+    <!-- X-ray: показать, как сверстан сайт -->
+    <button class="xray-btn" id="xrayBtn" type="button" aria-pressed="false">
+      <span class="xr-ico">&lt;/&gt;</span>
+      <span data-i18n="xray_btn">Режим разработчика</span>
+    </button>
+    <div class="xray-grid" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+
+    <!-- Курсор -->
+    <div class="cursor" id="cursor" aria-hidden="true"><span class="cursor-label" id="cursorLabel"></span></div>
+    <div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
+
+    <!-- Пасхалка -->
+    <canvas class="fire" id="fire" aria-hidden="true"></canvas>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script src="script.js"></script>
+    <script src="fx.js"></script>
+    <script src="work.js"></script>
+  </body>
+</html>

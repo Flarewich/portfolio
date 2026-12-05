@@ -712,3 +712,54 @@ body.on-fire h1 em { animation: hue 1.2s linear 2; }
 
 /* ---------- Concept badge on case ---------- */
 .badge-concept { display: inline-block; margin-left: 8px; padding: 3px 8px; border: 1px solid var(--flare); color: var(--flare); font-size: 10px; letter-spacing: 0.08em; vertical-align: 1px; }
+
+/* ---------- Главная: избранные кейсы + кнопка «Все кейсы» ---------- */
+.cases-home > .case:not([data-featured]) { display: none; }
+.cases-more {
+  margin-top: 28px; padding: 26px 30px; border: 1px dashed var(--line-2);
+  display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap;
+}
+.cases-more-text { color: var(--muted); font-size: 16px; margin: 0; max-width: 560px; }
+.cases-more-btn svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; transition: transform 0.3s var(--ease); }
+.cases-more-btn:hover svg { transform: translateX(4px); }
+.cases-count {
+  min-width: 26px; height: 26px; padding: 0 8px; display: inline-grid; place-items: center;
+  background: var(--flare); color: #160800; font-size: 13px; font-weight: 800;
+}
+
+/* ---------- Страница «Все работы» ---------- */
+.work-page { padding-top: 140px; }
+.back-link { display: inline-block; margin-bottom: 26px; }
+.filters { display: flex; flex-wrap: wrap; gap: 8px; margin: -12px 0 36px; }
+.filters button {
+  padding: 10px 16px; border: 1px solid var(--line-2); background: rgba(255, 255, 255, 0.02);
+  color: var(--muted); font: inherit; font-size: 14px; font-weight: 700; cursor: pointer;
+  display: inline-flex; align-items: center; gap: 8px; transition: color 0.2s, border-color 0.2s, background 0.2s;
+}
+.filters button small { font-size: 12px; opacity: 0.7; }
+.filters button:hover { color: var(--text); border-color: var(--flare); }
+.filters button[aria-pressed="true"] { background: var(--flare); border-color: var(--flare); color: #160800; }
+.cases-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
+.cases-grid .case { display: flex; flex-direction: column; opacity: 0; transform: translateY(24px); transition: opacity 0.6s var(--ease), transform 0.6s var(--ease); }
+.cases-grid .case.in { opacity: 1; transform: none; }
+.cases-grid .case.is-hidden { display: none; }
+.cases-grid .case-img { order: 0 !important; border: 0 !important; border-bottom: 1px solid var(--line) !important; }
+.cases-grid .case-img img { min-height: 0; aspect-ratio: 16 / 10; }
+.cases-grid .case-body { padding: 24px 24px 26px; gap: 12px; flex: 1; }
+.cases-grid .case-body h3 { font-size: 22px; }
+.cases-grid .case-dl > div + div { display: none; }
+.cases-grid .case-dl dt { display: none; }
+.cases-grid .case-dl dd { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.cases-grid .case-open { opacity: 1; transform: none; }
+.cases-grid .case-dl + .chips, .cases-grid .chips { padding-top: 6px; }
+.work-empty { color: var(--muted); padding: 40px 0; }
+.work-cta { margin-top: 70px; padding: 44px; border: 1px solid var(--line); background: var(--bg-2); display: flex; justify-content: space-between; align-items: center; gap: 24px; flex-wrap: wrap; }
+.work-cta h2 { font-size: clamp(24px, 3vw, 34px); }
+.work-cta p { color: var(--muted); margin-top: 8px; }
+@media (max-width: 760px) {
+  .work-page { padding-top: 110px; }
+  .cases-grid { grid-template-columns: 1fr; }
+  .cases-more { padding: 22px; }
+  .work-cta { padding: 28px 22px; }
+}
+#wpSub:not([data-n]) { visibility: hidden; }

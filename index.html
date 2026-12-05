@@ -228,9 +228,9 @@
             <p data-i18n="work_sub">Живые проекты — можно открыть и потыкать.</p>
           </div>
 
-          <div class="cases">
+          <div class="cases cases-home">
             <!-- Case 1: Figma to code, scroll animation -->
-            <article class="case reveal">
+            <article class="case reveal" data-cat="figma" data-featured>
               <a class="case-img" href="concepts/nitro/" target="_blank" rel="noreferrer">
                 <img src="img/concept-nitro.jpg" alt="NITRO Energy Drink — animated website, Figma to code" loading="lazy" style="object-position: left top" />
                 <span class="case-open" data-i18n="open_site">Открыть сайт ↗</span>
@@ -247,7 +247,7 @@
             </article>
 
             <!-- Case 2: Figma to code -->
-            <article class="case case-rev reveal">
+            <article class="case case-rev reveal" data-cat="figma" data-featured>
               <a class="case-img" href="concepts/fitmaker/" target="_blank" rel="noreferrer">
                 <img src="img/concept-fitmaker.jpg" alt="FitMaker — fitness website, Figma to code" loading="lazy" style="object-position: left top" />
                 <span class="case-open" data-i18n="open_site">Открыть сайт ↗</span>
@@ -264,7 +264,7 @@
             </article>
 
             <!-- Case 3: browser game -->
-            <article class="case reveal">
+            <article class="case reveal" data-cat="apps" data-featured>
               <a class="case-img" href="https://ostrov-rubezh.vercel.app/" target="_blank" rel="noreferrer">
                 <img src="img/game-ostrov-rubezh.jpg" alt="Островной рубеж — pixel tower defense browser game" loading="lazy" style="object-position: center center" />
                 <span class="case-open" data-i18n="open_game">Играть ↗</span>
@@ -282,7 +282,7 @@
             </article>
 
             <!-- Case 4 -->
-            <article class="case case-rev reveal">
+            <article class="case case-rev reveal" data-cat="client">
               <a class="case-img" href="https://vhpermanent.vercel.app/" target="_blank" rel="noreferrer">
                 <img src="img/screen%20suite%201.png" alt="VH Permanent website" loading="lazy" />
                 <span class="case-open" data-i18n="open_site">Открыть сайт ↗</span>
@@ -299,7 +299,7 @@
             </article>
 
             <!-- Case 5 -->
-            <article class="case reveal">
+            <article class="case reveal" data-cat="apps">
               <a class="case-img" href="https://deutschly-beta-phi.vercel.app/" target="_blank" rel="noreferrer">
                 <img src="img/Deutchly.png" alt="Deutschly web app" loading="lazy" />
                 <span class="case-open" data-i18n="open_app">Открыть приложение ↗</span>
@@ -316,7 +316,7 @@
             </article>
 
             <!-- Case 6: concept -->
-            <article class="case case-rev reveal">
+            <article class="case case-rev reveal" data-cat="concept">
               <a class="case-img" href="concepts/lochkraft/" target="_blank" rel="noreferrer">
                 <img src="img/concept-lochkraft.jpg" alt="LOCHKRAFT Donut Club — concept website" loading="lazy" style="object-position: left center" />
                 <span class="case-open" data-i18n="open_concept">Открыть концепт ↗</span>
@@ -333,7 +333,7 @@
             </article>
 
             <!-- Case 7: redesign concept -->
-            <article class="case reveal">
+            <article class="case reveal" data-cat="concept">
               <a class="case-img" href="concepts/autoservice-jan/" target="_blank" rel="noreferrer">
                 <img src="img/concept-autoservice-jan.jpg" alt="Autoservice Jan — Redesign-Konzept" loading="lazy" style="object-position: left top" />
                 <span class="case-open" data-i18n="open_concept">Открыть концепт ↗</span>
@@ -350,7 +350,7 @@
             </article>
 
             <!-- Case 8: redesign concept -->
-            <article class="case case-rev reveal">
+            <article class="case case-rev reveal" data-cat="concept">
               <a class="case-img" href="concepts/chi-nails/" target="_blank" rel="noreferrer">
                 <img src="img/concept-chi-nails.jpg" alt="Chi Nails — Redesign-Konzept" loading="lazy" style="object-position: left top" />
                 <span class="case-open" data-i18n="open_concept">Открыть концепт ↗</span>
@@ -367,7 +367,7 @@
             </article>
 
             <!-- Case 9: Figma to code -->
-            <article class="case reveal">
+            <article class="case reveal" data-cat="figma">
               <a class="case-img" href="concepts/planto/" target="_blank" rel="noreferrer">
                 <img src="img/concept-planto.jpg" alt="Planto — plant shop, Figma to code" loading="lazy" style="object-position: left top" />
                 <span class="case-open" data-i18n="open_site">Открыть сайт ↗</span>
@@ -382,6 +382,16 @@
                 <div class="chips"><span>Figma</span><span>HTML</span><span>CSS</span><span>JavaScript</span><span data-i18n="chip_mobile">Mobile-first</span></div>
               </div>
             </article>
+          </div>
+
+          <!-- Остальные кейсы — на отдельной странице work.html -->
+          <div class="cases-more reveal">
+            <p class="cases-more-text" data-i18n="all_cases_more">И ещё {n} — сайты для клиентов, концепты и приложения. Все на одной странице, с фильтрами.</p>
+            <a class="btn btn-ghost cases-more-btn" href="work.html">
+              <span data-i18n="all_cases">Все кейсы</span>
+              <span class="cases-count" id="casesCount"></span>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
           </div>
 
           <!-- Visual gallery as a video editor -->

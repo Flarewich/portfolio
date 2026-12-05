@@ -26,6 +26,11 @@ const i18n = {
     s3_title: "Монтаж відео", s3_text: "Reels, Shorts, TikTok і ролики для YouTube: динамічна нарізка, субтитри, музика, колір. Промо-ролики для бізнесу.",
     s4_title: "3D-моделі", s4_text: "Моделі, пропси та прості сцени, 3D-написи й рендери для прев'ю, банерів і презентацій.",
     work_title: "Роботи", work_sub: "Живі проєкти — можна відкрити й потицяти.",
+    all_cases: "Усі кейси", all_cases_more: "І ще {n} — сайти для клієнтів, концепти та застосунки. Усі на одній сторінці, з фільтрами.",
+    back_home: "← На головну", wp_title: "Усі роботи", wp_sub: "Усі живі проєкти ({n}) — відкривай будь-який і тицяй.",
+    flt_all: "Усі", flt_client: "Для клієнтів", flt_figma: "З Figma", flt_concept: "Концепти", flt_apps: "Ігри та застосунки",
+    wp_cta_title: "Сподобалось? Зробимо ваш проєкт", wp_cta_text: "Напишіть, що потрібно, — відповім сьогодні й підкажу, з чого почати.",
+    _title_work: "Усі роботи — Flarewich", _desc_work: "Усі проєкти Flarewich: сайти для клієнтів, верстка з Figma, концепти, вебзастосунки та ігри.",
     open_site: "Відкрити сайт ↗", open_app: "Відкрити застосунок ↗", task: "Задача", done: "Що зробив",
     c1_tag: "Сайт для б'юті-майстра",
     c1_task: "Майстрині перманентного макіяжу потрібен був сайт, де клієнтки одразу бачать послуги, роботи «до/після» і записуються у кілька кліків.",
@@ -139,6 +144,11 @@ const i18n = {
     s3_title: "Video editing", s3_text: "Reels, Shorts, TikTok and YouTube videos: punchy cuts, subtitles, music, color. Promo videos for businesses.",
     s4_title: "3D models", s4_text: "Models, props and simple scenes, 3D lettering and renders for thumbnails, banners and presentations.",
     work_title: "Work", work_sub: "Live projects — go ahead and click around.",
+    all_cases: "All projects", all_cases_more: "Plus {n} more — client websites, concepts and apps. All on one page, with filters.",
+    back_home: "← Back to home", wp_title: "All work", wp_sub: "All live projects ({n}) — open any of them and click around.",
+    flt_all: "All", flt_client: "For clients", flt_figma: "From Figma", flt_concept: "Concepts", flt_apps: "Games & apps",
+    wp_cta_title: "Like what you see? Let’s build yours", wp_cta_text: "Tell me what you need — I’ll reply today and suggest where to start.",
+    _title_work: "All work — Flarewich", _desc_work: "All Flarewich projects: client websites, Figma-to-code builds, concepts, web apps and games.",
     open_site: "Open site ↗", open_app: "Open app ↗", task: "Brief", done: "What I did",
     c1_tag: "Website for a beauty pro",
     c1_task: "A permanent make-up artist needed a site where clients instantly see services and before/after results, and can book in a couple of taps.",
@@ -252,6 +262,11 @@ const i18n = {
     s3_title: "Videoschnitt", s3_text: "Reels, Shorts, TikTok und YouTube-Videos: dynamischer Schnitt, Untertitel, Musik, Farbe. Promo-Videos für Unternehmen.",
     s4_title: "3D-Modelle", s4_text: "Modelle, Props und einfache Szenen, 3D-Schriftzüge und Renderings für Thumbnails, Banner und Präsentationen.",
     work_title: "Projekte", work_sub: "Live-Projekte — einfach öffnen und ausprobieren.",
+    all_cases: "Alle Projekte", all_cases_more: "Und {n} weitere — Websites für Kunden, Konzepte und Apps. Alle auf einer Seite, mit Filtern.",
+    back_home: "← Zur Startseite", wp_title: "Alle Projekte", wp_sub: "Alle Live-Projekte ({n}) — einfach öffnen und ausprobieren.",
+    flt_all: "Alle", flt_client: "Für Kunden", flt_figma: "Aus Figma", flt_concept: "Konzepte", flt_apps: "Spiele & Apps",
+    wp_cta_title: "Gefällt’s dir? Lass uns dein Projekt bauen", wp_cta_text: "Schreib mir, was du brauchst — ich antworte heute und sage dir, wo wir anfangen.",
+    _title_work: "Alle Projekte — Flarewich", _desc_work: "Alle Projekte von Flarewich: Websites für Kunden, Umsetzung aus Figma, Konzepte, Web-Apps und Spiele.",
     open_site: "Website öffnen ↗", open_app: "App öffnen ↗", task: "Aufgabe", done: "Umsetzung",
     c1_tag: "Website für Beauty-Studio",
     c1_task: "Eine Permanent-Make-up-Artistin brauchte eine Website, auf der Kundinnen sofort Leistungen und Vorher/Nachher-Ergebnisse sehen und mit wenigen Klicks buchen.",
@@ -351,12 +366,18 @@ const ticker = document.getElementById("ticker");
 if (ticker) ticker.innerHTML += ticker.innerHTML;
 
 /* ---------- i18n ---------- */
-const nodes = Array.from(document.querySelectorAll("[data-i18n]"));
+const nodes = [];
 const ru = { _title: document.title, _desc: document.querySelector('meta[name="description"]').content };
-nodes.forEach((el) => {
-  const k = el.dataset.i18n;
-  if (!(k in ru)) ru[k] = el.innerHTML;
-});
+const page = document.body.dataset.page || "";
+function collectI18n(root) {
+  root.querySelectorAll("[data-i18n]").forEach((el) => {
+    if (nodes.includes(el)) return;
+    nodes.push(el);
+    const k = el.dataset.i18n;
+    if (!(k in ru)) ru[k] = el.innerHTML;
+  });
+}
+collectI18n(document);
 Object.assign(ru, {"sat_web": "Сайты", "sat_3d": "3D", "sat_video": "Монтаж", "sat_photo": "Photoshop", "cur_open": "Открыть", "cur_drag": "Крути", "cur_play": "Скраб", "cur_click": "Клик", "xray_on": "Режим разработчика: вот так свёрстан этот сайт 👀", "egg_toast": "🔥 Ты нашёл пасхалку! Напиши мне слово FLARE — получишь −10% на первый заказ"});
 i18n.ru = ru;
 let current = "ru";
@@ -368,14 +389,16 @@ function setLang(lang) {
     const v = pack[el.dataset.i18n] ?? ru[el.dataset.i18n];
     if (v != null) el.innerHTML = v;
   });
-  document.title = pack._title;
-  document.querySelector('meta[name="description"]').content = pack._desc;
+  const tk = page ? "_title_" + page : "_title", dk = page ? "_desc_" + page : "_desc";
+  document.title = lang === "ru" ? ru._title : pack[tk] ?? ru._title;
+  document.querySelector('meta[name="description"]').content = lang === "ru" ? ru._desc : pack[dk] ?? ru._desc;
   document.documentElement.lang = lang;
   document.querySelectorAll(".lang button").forEach((b) =>
     b.setAttribute("aria-pressed", String(b.dataset.lang === lang)),
   );
   try { localStorage.setItem("lang", lang); } catch (e) {}
   current = i18n[lang] ? lang : "ru";
+  document.querySelectorAll("[data-n]").forEach((el) => { el.innerHTML = el.innerHTML.replace("{n}", el.dataset.n); });
   document.dispatchEvent(new CustomEvent("langchange", { detail: current }));
 }
 
@@ -383,11 +406,25 @@ document.querySelectorAll(".lang button").forEach((b) =>
   b.addEventListener("click", () => setLang(b.dataset.lang)),
 );
 
+/* ---------- Главная: показываем избранные кейсы, остальные — на work.html ---------- */
+const homeCases = document.querySelector(".cases-home");
+if (homeCases) {
+  const total = homeCases.querySelectorAll(":scope > .case").length;
+  const rest = total - homeCases.querySelectorAll(":scope > .case[data-featured]").length;
+  const more = document.querySelector('[data-i18n="all_cases_more"]');
+  if (more) more.dataset.n = rest;
+  const cnt = document.getElementById("casesCount");
+  if (cnt) cnt.textContent = total;
+  if (rest <= 0 && more) more.closest(".cases-more").hidden = true;
+}
+
 let saved = null;
 try { saved = localStorage.getItem("lang"); } catch (e) {}
 const nav = (navigator.language || "").toLowerCase();
 const auto = nav.startsWith("uk") ? "uk" : nav.startsWith("de") ? "de" : nav.startsWith("ru") ? "ru" : nav.startsWith("en") ? "en" : "ru";
 setLang(i18n[saved] ? saved : auto);
+/* Новые блоки, добавленные скриптом (страница «Все работы»), подхватывают текущий язык */
+window.i18nRefresh = (root) => { collectI18n(root || document); setLang(current); };
 
 /* ---------- Year ---------- */
 document.getElementById("year").textContent = new Date().getFullYear();
